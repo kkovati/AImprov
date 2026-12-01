@@ -1,6 +1,6 @@
 import tkinter as tk
 
-from aimprov.correctors.scale_snap import C_MAJOR, ScaleSnapCorrector
+from aimprov.correctors.scale_snap import *
 from aimprov.gui.piano_window import PianoWindow
 from aimprov.inputs.pc_keyboard import PcKeyboardInput
 from aimprov.outputs.synth import SynthOutput

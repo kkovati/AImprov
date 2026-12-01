@@ -4,7 +4,17 @@ from dataclasses import replace
 
 from aimprov.events import NoteEvent
 
+__all__ = ["C_MAJOR", "C_MAJOR_PENTATONIC", "C_LYDIAN", "C_NATURAL_MINOR", 
+           "C_HARMONIC_MINOR", "C_MELODIC_MINOR", "C_BLUES", 
+           "ScaleSnapCorrector"]
+
 C_MAJOR = frozenset({0, 2, 4, 5, 7, 9, 11})
+C_MAJOR_PENTATONIC = frozenset({0, 2, 4, 7, 9})
+C_LYDIAN = frozenset({0, 2, 4, 6, 7, 9, 11})
+C_NATURAL_MINOR = frozenset({0, 2, 3, 5, 7, 8, 10})
+C_HARMONIC_MINOR = frozenset({0, 2, 3, 5, 7, 8, 11})
+C_MELODIC_MINOR = frozenset({0, 2, 3, 5, 7, 9, 11})  # ascending form
+C_BLUES = frozenset({0, 3, 5, 6, 7, 10})
 
 
 class ScaleSnapCorrector:
