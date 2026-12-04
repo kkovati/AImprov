@@ -8,6 +8,25 @@ CONTROL_CHANGE = 0xB0
 PROGRAM_CHANGE = 0xC0
 ALL_NOTES_OFF = 123
 
+# General MIDI program numbers; the ones from Organ down keep sounding while the key is held.
+INSTRUMENTS = {
+    "Piano": 0,
+    "Electric Piano": 4,
+    "Vibraphone": 11,
+    "Nylon Guitar": 24,
+    "Organ": 16,
+    "Church Organ": 19,
+    "Accordion": 21,
+    "Strings": 48,
+    "Choir": 52,
+    "Trumpet": 56,
+    "Clarinet": 71,
+    "Flute": 73,
+    "Square Lead": 80,
+    "Saw Lead": 81,
+    "Warm Pad": 89,
+}
+
 
 class SynthOutput:
     """Plays corrected notes on a MIDI output port (the Windows GS Wavetable Synth if present)."""
@@ -34,6 +53,9 @@ class SynthOutput:
     @property
     def available(self) -> bool:
         return self._midi is not None
+
+    def set_program(self, program: int) -> None:
+        self._send(PROGRAM_CHANGE | self._channel, program)
 
     def handle(self, original: NoteEvent, corrected: NoteEvent) -> None:
         pitch = corrected.pitch

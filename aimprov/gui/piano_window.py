@@ -1,5 +1,6 @@
 import time
 import tkinter as tk
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 
 from aimprov.events import EventCallback, NoteEvent
@@ -48,8 +49,10 @@ class PianoWindow:
             bg=ROLL_BG, highlightthickness=0,
         )
         self._canvas.pack()
-        self._status = tk.Label(root, anchor="w", padx=6)
-        self._status.pack(fill="x")
+        self._bottom = tk.Frame(root)
+        self._bottom.pack(fill="x")
+        self._status = tk.Label(self._bottom, anchor="w", padx=6)
+        self._status.pack(side="left", fill="x", expand=True)
 
         self._draw_keys(low, high)
         self._canvas.bind("<ButtonPress-1>", self._on_mouse_press)
@@ -59,6 +62,20 @@ class PianoWindow:
 
     def set_status(self, text: str) -> None:
         self._status.config(text=text)
+
+    def add_selector(
+        self, label: str, options: Sequence[str], default: str, on_select: Callable[[str], None],
+    ) -> None:
+        var = tk.StringVar(value=default)
+
+        def select(value: str) -> None:
+            on_select(value)
+            self._root.focus_set()  # give the keys back to the PC keyboard input
+
+        menu = tk.OptionMenu(self._bottom, var, *options, command=select)
+        menu.config(takefocus=0)
+        menu.pack(side="right", padx=6)
+        tk.Label(self._bottom, text=label).pack(side="right")
 
     def handle(self, original: NoteEvent, corrected: NoteEvent) -> None:
         delta = 1 if original.kind == "on" else -1
